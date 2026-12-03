@@ -15,8 +15,6 @@ export default function Membership() {
         currrent books are available as &quot;RENTALS&quot;. These books are in
         a special area billed at $.30 per day. These special charges are imposed
         to encourage people to return these high demand items sooner so that
-        more patrons can have access to them. These special charges are imposed
-        to encourage people to return these high demand items sooner so that
         more patrons can have access to them.
       </p>
       <p>
