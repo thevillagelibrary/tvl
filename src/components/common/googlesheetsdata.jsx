@@ -35,7 +35,6 @@ export default function GoogleSheetsData({ name, values }) {
   }
 
   const updated = values[0][3];
-  const combinedAuthorTitle = values[0][2] === 'Not Used';
   function buildCategoryList(category) {
     return category;
   }
@@ -54,17 +53,7 @@ export default function GoogleSheetsData({ name, values }) {
   const listValues = categoryList.map(buildListValues);
 
   function buildLis(listValue) {
-    if (combinedAuthorTitle) {
-      function createLi1(listValue) {
-        return (
-          <li key={uuidv4()}>
-            <p key={uuidv4()}>{listValue[1]}</p>
-          </li>
-        );
-      }
-      const li = listValue.map(createLi1);
-      return li;
-    } else {
+    
       function createLi2(listValue, index) {
         if (name === 'RecentDonors') {
           let imo = '';
@@ -95,7 +84,7 @@ export default function GoogleSheetsData({ name, values }) {
       }
       const li = listValue.map(createLi2);
       return li;
-    }
+    
   }
   const lis = listValues.map(buildLis);
 
