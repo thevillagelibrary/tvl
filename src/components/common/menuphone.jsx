@@ -15,7 +15,7 @@ export default function MenuPhone() {
         <Close  size={50} onClick={handleClick} />
       </button>
       <div className='divider full'></div>
-      <nav><MenuPhoneLinks /></nav>;
+      <nav><MenuPhoneLinks /></nav>
     </section>
   );
 }

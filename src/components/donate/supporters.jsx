@@ -11,7 +11,7 @@ export default function Supporters() {
       <p>
         A special thanks goes to David L. Litten, who was a major donor to the
         new wing in memory of his late wife, Ann Resch Litten, and who continues
-        to suport the library generously in her memory.
+        to support the library generously in her memory.
       </p>
       <p>
         A special thanks also goes to Landings Landlovers, which has been a
@@ -43,7 +43,7 @@ export default function Supporters() {
         <figcaption>
           Pictured from left to right:
           <br />
-          Terri Epsy, Landlovers President 2025 - 2026
+          Terri Espy, Landlovers President 2025 - 2026
           <br />
           Nicole Tifverman, Village Library Board President
           <br />

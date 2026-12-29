@@ -12,7 +12,7 @@ export default function Membership() {
       </p>
       <p>
         We have a special rate for our latest best-selling books. Our most
-        currrent books are available as &quot;RENTALS&quot;. These books are in
+        current books are available as &quot;RENTALS&quot;. These books are in
         a special area billed at $.30 per day. These special charges are imposed
         to encourage people to return these high demand items sooner so that
         more patrons can have access to them.

@@ -27,7 +27,7 @@ export default function ChildrensProgram() {
         bright, colorful, and arranged with children in mind. There are a few
         steps or sitting rows in front of a beautiful window. Two sets of tables
         and chairs provide a place to sit and read or to work on a project
-        during the Story Hour at 10:30 on Tuesday mornings. There are some
+        during the Story Hour at 10:00 on Tuesday mornings. There are some
         stuffed toys for cuddling and even a small rocking chair to relax.
       </p>
       <p>
@@ -50,7 +50,7 @@ export default function ChildrensProgram() {
         Parks and Wilder, there are stories old and new. Middle school books are
         labeled in YELLOW. Look for Newbery Award winners, both in the yellow
         and blue, to find that special book. Then there are the favorites&#8230;
-        Harry Potter, Lemony Snickett, and anything by O&#8217;Dell or Tolkien.
+        Harry Potter, Lemony Snicket, and anything by O&#8217;Dell or Tolkien.
       </p>
       <p>
         To complete the collection, be sure to look at the non-fiction books.
@@ -63,7 +63,7 @@ export default function ChildrensProgram() {
       <p>
         Now that you have had a quick tour of our children&#8217;s room
         &#8220;on paper&#8221;, stroll on into the room on your next visit to
-        The Village Library. You maybe surprised at what you find!
+        The Village Library. You may be surprised at what you find!
       </p>
       <figcaption>
         Ocean Creatures--2019 Children&apos;s Summer Reading Program.

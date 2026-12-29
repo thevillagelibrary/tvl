@@ -16,8 +16,8 @@ export default function Footer() {
       Village Library, Inc.<br />
       1 Skidaway Village Square<br />
       Savannah, GA 31411<br />
-      (912) 598-1183
     </Link>
+      (912) 598-1183
     <Link to='mailto:info@thevillagelibrary.org'>
       info@thevillagelibrary.org
     </Link>

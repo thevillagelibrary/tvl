@@ -36,6 +36,7 @@ export default function BookDonations() {
         <dt>Books of local interest</dt>
         <dt>Cookbooks</dt>
         <dt>Art Books/Coffee Table Books</dt>
+        <dt>Boxed Puzzles with no missing pieces</dt>
       </dl>
       <p>
         The following are books and periodicals that we cannot use or even

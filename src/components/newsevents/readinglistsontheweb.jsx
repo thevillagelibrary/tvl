@@ -34,7 +34,7 @@ export default function ReadingListsOnTheWeb() {
         <br />
         <a
           
-          href='http://www.pbs.org/the-great-american-read/newarrivals/#/'>
+          href='https://www.pbs.org/the-great-american-read/results/'>
           The Great American Read
         </a>
         <br />
