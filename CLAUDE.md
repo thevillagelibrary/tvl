@@ -27,9 +27,9 @@ Hosting is configured for both Firebase Hosting (`firebase.json`, site `thevilla
 - Entries show column B, then `--`, then column C in italics. The `RecentDonors` name instead shows column C as an "in memory of" note in parentheses.
 - The `name` prop switches per-page extras, such as the headings and footer shown for `Books` and the category heading always shown for `YouthSection`.
 
-**Upcoming events:** `getFutureEvents` (`src/components/home/getfutureevents.js`) drops the first two rows of `Upcoming_Events` and keeps the events dated today or later (date in column B). Home stores the result in `localStorage.futureEvents`.
+**Upcoming events:** `getFutureEvents` (`src/components/home/getfutureevents.js`) drops the first two rows of `Upcoming_Events` and keeps the events dated today or later (date in column B). Home and the `/upcomingevents` page each call it on their own loader data.
 
-**Layout and navigation:** `Layout` (`src/components/common/layout.jsx`) wraps every route with the hero, nav and footer, but hides them on `/menu` and `/upcomingevents`. The nav and breadcrumb structure comes from the `pages` array in `src/constants/index.js`. Adding a page means adding its route in `main.jsx`, its export in `src/components/index.js`, and an entry in `pages`. Page bodies use `PageBodyNoSideMenu` or `PageBodySideMenu` from `src/components/common/pagebody.jsx`. All styling is in one global stylesheet, `src/styles/index.css`.
+**Layout and navigation:** `Layout` (`src/components/common/layout.jsx`) wraps every route with the hero, nav and footer, but hides them on `/menu` and `/upcomingevents`. The nav and breadcrumb structure comes from the `pages` array in `src/constants/index.js`. Adding a page means adding its route in `main.jsx`, its export in `src/components/index.js`, an entry in `pages`, and its URL in `public/sitemap.xml`. Page bodies use `PageBodyNoSideMenu` or `PageBodySideMenu` from `src/components/common/pagebody.jsx`. All styling is in one global stylesheet, `src/styles/index.css`.
 
 **Imports:** `@/` is an alias for `src/` (`jsconfig.json` with `vite-jsconfig-paths`). Components are re-exported from barrel files: `@/components` for pages and loaders, `@/components/common` for shared pieces.
 

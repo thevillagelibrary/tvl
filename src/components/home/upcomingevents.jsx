@@ -1,6 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { useLoaderData, useLocation, useNavigate } from "react-router-dom";
 import { MdArrowBack as Close } from "react-icons/md";
 import { v4 as uuidv4 } from "uuid";
+import { getFutureEvents } from "@/components";
 import SpringBookSale from "@/assets/images/posters/SpringBookSale.jpg";
 import StoryTime from "@/assets/images/posters/StoryTime.jpg"
 
@@ -16,7 +17,9 @@ const posters = [
 ]
 export default function UpcomingEvents() {
   const navigate = useNavigate();
-  const futureEvents = JSON.parse(localStorage.getItem("futureEvents"));
+  const { key } = useLocation();
+  const data = useLoaderData();
+  const futureEvents = getFutureEvents(data.values ?? []);
   const futureEventCount = futureEvents.length;
   
   // Helper function to parse bold, italic, and underline text
@@ -42,12 +45,12 @@ export default function UpcomingEvents() {
     let poster;
     let altText = event[3] + " Poster";
     if (event[6]) {
-      poster = posters.find((item) => item.name === event[6]);
+      poster = posters.find((item) => item.name === event[6].trim());
     }
     return (
       <article key={uuidv4()}>
         <h2>{event[3]}</h2>
-        {event[6] && <img className="poster" alt={altText} src={poster.src} />}
+        {poster && <img className="poster" alt={altText} src={poster.src} />}
         <p>
           <b>{event[5]}:</b> {event[2].split('\n')[0]}<br/>{parseText(event[4])}
         </p>
@@ -64,7 +67,9 @@ export default function UpcomingEvents() {
 
   function handleClick(event) {
     event.preventDefault();
-    navigate(-1);
+    // key is "default" when this is the first page visited, so there is no page to go back to
+    if (key === "default") navigate("/");
+    else navigate(-1);
   }
 
   return (

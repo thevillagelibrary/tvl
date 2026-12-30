@@ -10,8 +10,6 @@ lerna-debug.log*
 .env
 .firebase
 
-*.txt
-
 node_modules
 dist
 dist-ssr

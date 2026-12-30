@@ -720,6 +720,43 @@ nav#nav_h ul ul li:first-of-type {
   margin-left: auto;
   margin-right: auto;
 }
+#catalog-search {
+  display: flex;
+  gap: 0.5em;
+  margin: 0.5em auto 1em;
+  max-width: 30em;
+  width: 100%;
+}
+#catalog-search input,
+#catalog-search button {
+  border: 1px solid var(--color-tertiary);
+  border-radius: 0.375em;
+  color: var(--color-black);
+  font: inherit;
+  padding: 0.4em 0.75em;
+}
+#catalog-search input {
+  background: var(--color-white);
+  flex: 1;
+  min-width: 0;
+}
+#catalog-search button {
+  background: var(--color-secondary);
+  font-weight: 600;
+}
+#home > small {
+  margin-bottom: 0.5em;
+}
+#home > p {
+  margin-bottom: 0.25em;
+  text-align: center;
+}
+#home .membership-link {
+  align-self: center;
+}
+#home .membership-link:last-of-type {
+  margin-bottom: 0.5em;
+}
 #home {
   display: flex;
   flex-direction: column;
@@ -756,6 +793,7 @@ nav#nav_h ul ul li:first-of-type {
 }
 #new-arrivals a,
 #home section a,
+#home .membership-link,
 a#event-link {
   font-size: var(--step-1);
   font-weight: 500;
