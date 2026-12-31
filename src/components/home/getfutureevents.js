@@ -18,7 +18,7 @@ export default function getFutureEvents(events) {
   }
 
   function dateObj(date) {
-    return new Date(date.getFullYear(), date.getMonth() + 1, date.getDate());
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
   }
 
   return futureEvents;
