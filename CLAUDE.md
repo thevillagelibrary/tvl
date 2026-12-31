@@ -13,6 +13,8 @@ Website for The Village Library, Inc., a non-profit, volunteer-run community lib
 - `npm run preview`: serve the built `dist/`
 - `npm run lint`: ESLint over `src`. The repo has no ESLint config file, so this may fail until one is added.
 
+**Pushing to `master` updates the live site.** `.github/workflows/deploy.yml` builds the site and deploys it to Firebase Hosting, except when a push changes only `.md` files or `.claude/`. It can also be started by hand from the repository's Actions tab. The build reads the two `VITE_` values from GitHub repository secrets, not from `.env`, so a changed or new value must be set in both places (a new one also needs adding to the workflow's build step). The Firebase key is the secret `FIREBASE_SERVICE_ACCOUNT_THEVILLAGELIBRARY_5BE4A`.
+
 Hosting is configured for both Firebase Hosting (`firebase.json`, site `thevillagelibrary`, serves `dist/`, and `.firebaserc` names the project) and Vercel (`vercel.json`). Both send client-side routes to `index.html`: Firebase rewrites every path that has no matching file, Vercel only paths without a dot.
 
 ## Architecture
