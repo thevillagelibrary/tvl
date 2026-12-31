@@ -3,7 +3,8 @@ import { pages } from '@/constants';
 
 export default function BreadCrumbs() {
   const { pathname } = useLocation();
-  const pathParts = pathname.split('/');
+  // the router also accepts capital letters and a slash at the end
+  const pathParts = pathname.toLowerCase().replace(/\/+$/, '').split('/');
   const path = `/${pathParts[1]}`;
   const page = pages.find((page) => page.path === pathParts[1]);
   const subPages = page.subPages;
