@@ -9,6 +9,7 @@ export { default as MenuPhone } from '@/components/common/menuphone';
 export { default as MenuPhoneLinks} from '@/components/common/menuphonelinks';
 export { default as NavHPhone } from '@/components/common/navbars/navhphone';
 export { default as NavHPhoneListItem } from '@/components/common/navbars/navhphonelistitem';
+export { default as NotFound } from '@/components/common/notfound';
 export {
   PageBodyNoSideMenu,
   PageBodySideMenu,

@@ -26,7 +26,7 @@ import {
   newarrivalsLoader,
   donationsLoader,
 } from '@/components';
-import { ErrorPage, Layout, Loading, MenuPhone } from '@/components/common';
+import { ErrorPage, Layout, Loading, MenuPhone, NotFound } from '@/components/common';
 
 const router = createBrowserRouter([
   {
@@ -117,6 +117,10 @@ const router = createBrowserRouter([
             loader: donationsLoader,
             Component: RecentDonors,
             path: '/donate/recentdonors',
+          },
+          {
+            Component: NotFound,
+            path: '*',
           },
         ],
       },

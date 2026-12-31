@@ -856,7 +856,8 @@ a#event-link {
   font-weight: normal;
 }
 
-#error-page {
+#error-page,
+#not-found {
   text-align: center;
   padding: 2rem 1rem;
 }
