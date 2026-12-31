@@ -1,0 +1,63 @@
+# Builds the site and deploys it to Firebase Hosting on every push to master.
+# It can also be started by hand from the Actions tab on GitHub.
+name: Deploy to Firebase
+
+on:
+  push:
+    branches: [master]
+    # Changes to these files alone do not affect the site
+    paths-ignore:
+      - '**.md'
+      - '.claude/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, so an older one can never finish last
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # Without these the build still succeeds, but every page that reads the sheet fails
+      - name: Check that the settings are there
+        env:
+          SHEET_ID: ${{ secrets.VITE_GOOGLE_SHEETS_ID }}
+          API_KEY: ${{ secrets.VITE_GOOGLE_SHEETS_API_KEY }}
+          FIREBASE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_THEVILLAGELIBRARY_5BE4A }}
+        run: |
+          for name in SHEET_ID API_KEY FIREBASE; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The repository secret for $name is missing"
+              exit 1
+            fi
+          done
+          if [[ "$SHEET_ID$API_KEY" =~ [[:space:]] ]]; then
+            echo "::error::A Google Sheets secret contains a space or line ending"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          VITE_GOOGLE_SHEETS_ID: ${{ secrets.VITE_GOOGLE_SHEETS_ID }}
+          VITE_GOOGLE_SHEETS_API_KEY: ${{ secrets.VITE_GOOGLE_SHEETS_API_KEY }}
+
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_THEVILLAGELIBRARY_5BE4A }}
+          projectId: thevillagelibrary-5be4a
+          channelId: live
