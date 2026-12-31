@@ -856,6 +856,11 @@ a#event-link {
   font-weight: normal;
 }
 
+#error-page {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
 #upcomingeventslist {
   display: flex;
   flex-direction: column;

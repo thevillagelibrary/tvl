@@ -26,7 +26,7 @@ import {
   newarrivalsLoader,
   donationsLoader,
 } from '@/components';
-import { Layout, Loading, MenuPhone } from '@/components/common';
+import { ErrorPage, Layout, Loading, MenuPhone } from '@/components/common';
 
 const router = createBrowserRouter([
   {
@@ -34,85 +34,91 @@ const router = createBrowserRouter([
     Component: Layout,
     children: [
       {
-        index: true,
-        loader: homeLoader,
-        Component: Home,
-      },
-      {
-        Component: MenuPhone,
-        path: '/menu',
-      },
-      {
-        loader: upcomingeventsLoader,
-        Component: UpcomingEvents,
-        path: '/upcomingevents',
-      },
-      {
-        loader: newarrivalsLoader,
-        Component: NewArrivals,
-        path: '/newarrivals',
-      },
-      {
-        Component: About,
-        path: '/about',
-      },
-      {
-        loader: boardLoader,
-        Component: Board,
-        path: '/about/board',
-      },
-      {
-        Component: MissionStatement,
-        path: '/about/missionstatement',
-      },
-      {
-        Component: Membership,
-        path: '/about/membership',
-      },
-      {
-        Component: Collection,
-        path: '/about/collection',
-      },
-      {
-        Component: ChildrensProgram,
-        path: '/about/childrensprogram',
-      },
-      {
-        Component: ArtForSale,
-        path: '/about/artforsale',
-      },
-      {
-        Component: BookDonations,
-        path: '/about/bookdonations',
-      },
-      {
-        Component: NewsEvents,
-        path: '/newsevents',
-      },
-      {
-        Component: CertificatesOfAppreciation,
-        path: '/newsevents/certificatesofappreciation',
-      },
-      {
-        Component: ReadingListsOnTheWeb,
-        path: '/newsevents/readinglistsontheweb',
-      },
-      {
-        Component: LiteraryPrizes,
-        path: '/newsevents/literaryprizes',
-      },
-      {
-        Component: Donate,
-        path: '/donate',
-      },
-      {
-        Component: Supporters,
-        path: '/donate/supporters',
-      },
-      {
-        loader: donationsLoader,
-        Component: RecentDonors,
-        path: '/donate/recentdonors',
+        // no path: keeps the header and menu on screen when a page fails
+        ErrorBoundary: ErrorPage,
+        children: [
+          {
+            index: true,
+            loader: homeLoader,
+            Component: Home,
+          },
+          {
+            Component: MenuPhone,
+            path: '/menu',
+          },
+          {
+            loader: upcomingeventsLoader,
+            Component: UpcomingEvents,
+            path: '/upcomingevents',
+          },
+          {
+            loader: newarrivalsLoader,
+            Component: NewArrivals,
+            path: '/newarrivals',
+          },
+          {
+            Component: About,
+            path: '/about',
+          },
+          {
+            loader: boardLoader,
+            Component: Board,
+            path: '/about/board',
+          },
+          {
+            Component: MissionStatement,
+            path: '/about/missionstatement',
+          },
+          {
+            Component: Membership,
+            path: '/about/membership',
+          },
+          {
+            Component: Collection,
+            path: '/about/collection',
+          },
+          {
+            Component: ChildrensProgram,
+            path: '/about/childrensprogram',
+          },
+          {
+            Component: ArtForSale,
+            path: '/about/artforsale',
+          },
+          {
+            Component: BookDonations,
+            path: '/about/bookdonations',
+          },
+          {
+            Component: NewsEvents,
+            path: '/newsevents',
+          },
+          {
+            Component: CertificatesOfAppreciation,
+            path: '/newsevents/certificatesofappreciation',
+          },
+          {
+            Component: ReadingListsOnTheWeb,
+            path: '/newsevents/readinglistsontheweb',
+          },
+          {
+            Component: LiteraryPrizes,
+            path: '/newsevents/literaryprizes',
+          },
+          {
+            Component: Donate,
+            path: '/donate',
+          },
+          {
+            Component: Supporters,
+            path: '/donate/supporters',
+          },
+          {
+            loader: donationsLoader,
+            Component: RecentDonors,
+            path: '/donate/recentdonors',
+          },
+        ],
       },
     ],
   },

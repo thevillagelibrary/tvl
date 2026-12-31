@@ -13,7 +13,7 @@ export default function UpcomingEventsLinks({ futureEvents }) {
               <h3>{event[3]}</h3>
             </dt>
             < dd className='eventdate'>
-              {event[5]}, {event[2]}
+              {[event[5] || event[1], event[2]].filter(Boolean).join(', ')}
             </dd>
           </div>
         ))}

@@ -52,7 +52,7 @@ export default function UpcomingEvents() {
         <h2>{event[3]}</h2>
         {poster && <img className="poster" alt={altText} src={poster.src} />}
         <p>
-          <b>{event[5]}:</b> {event[2].split('\n')[0]}<br/>{parseText(event[4])}
+          <b>{event[5] || event[1]}:</b> {event[2]?.split('\n')[0]}<br/>{parseText(event[4])}
         </p>
         {index < futureEventCount - 1 ? (
           <div className="divider side-menu"></div>

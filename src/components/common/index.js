@@ -1,5 +1,6 @@
 export { default as BreadCrumbs } from '@/components/common/navbars/breadcrumbs';
 export { default as GoogleSheetsData } from '@/components/common/googlesheetsdata';
+export { default as ErrorPage } from '@/components/common/errorpage';
 export { default as Footer } from '@/components/common/footer';
 export { default as Hero } from '@/components/common/hero';
 export { default as Layout } from '@/components/common/layout';

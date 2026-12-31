@@ -8,6 +8,8 @@ export default function getFutureEvents(events) {
     futureEvents = allEvents.filter(checkEvent);
   }
   function checkEvent(event) {
+    // a row without a name is still being filled in
+    if (!event[3]?.trim()) return false;
     const today = Date.now();
     const todayDate = new Date(today);
     const todayObj = dateObj(todayDate);

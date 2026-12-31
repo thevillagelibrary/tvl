@@ -8,7 +8,7 @@ import {
 
 async function getData(url) {
   const res = await fetch(url);
-  if (!res.ok) return [];
+  if (!res.ok) throw new Error(`Google Sheets returned ${res.status}`);
   return res.json();
 }
 
