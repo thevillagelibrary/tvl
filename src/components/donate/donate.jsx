@@ -5,7 +5,7 @@ export default function Donate() {
     <PageBodySideMenu name={"Donate"}>
       <article>
         <p>
-          Unlike tax supported public libraries, we receive no funds from
+          Unlike tax-supported public libraries, we receive no funds from
           Federal, State, or local governments. Our funding comes from
           membership fees, donations, book rentals, the sale of used books and
           engraved bricks. Because we are a Section 501 (c) (3) organization,
