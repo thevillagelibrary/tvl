@@ -9,6 +9,7 @@ on:
     paths-ignore:
       - '**.md'
       - '.claude/**'
+      - 'skills-lock.json'
   workflow_dispatch:
 
 permissions:
