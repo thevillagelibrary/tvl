@@ -56,7 +56,7 @@ export default async ({ goto, click, text, shot, check, setDate, mockSheet, phon
 
 Start on the live data and get to the page by clicking from the home page. Never edit the Google Sheet to set up a test: visitors see it. Use `mockSheet`.
 
-Check that the test can fail. For a bug fix, run the same steps on the old code, served from a temporary copy. Don't stash or check out in the user's folder. From the project root, with `OLD` set to a new temporary folder and `<commit>` to the last commit without the change (`HEAD` if the change is uncommitted):
+Check that the test can fail. If the user asks for a comparison, the bug is hard to reproduce, or the change is risky, run the same steps on the old code, served from a temporary copy. Don't stash or check out in the user's folder. From the project root, with `OLD` set to a new temporary folder and `<commit>` to the last commit without the change (`HEAD` if the change is uncommitted):
 
 ```bash
 mkdir -p "$OLD" && git archive <commit> | tar -x -C "$OLD" --exclude public/album
